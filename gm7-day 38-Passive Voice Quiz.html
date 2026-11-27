@@ -1,0 +1,307 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Passive Voice Quiz</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: one centred column on grid paper, like the classroom whiteboard. One screen at a time: start, question, result with review. */
+:root{
+  --bg:#f3f6fc; --grid:#dce4f3; --card:#ffffff; --ink:#1b2f7a; --text:#1d2433; --muted:#5b6479;
+  --line:#c9d3ea; --accent:#2446c8; --accent-ink:#ffffff; --good:#1c7c46; --good-bg:#e3f4ea;
+  --bad:#b83227; --bad-bg:#fbe7e4; --focus:#f2a900;
+  --font:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1526; --grid:#19223d; --card:#171f38; --ink:#9db4ff; --text:#e8ecf8; --muted:#a2abc4;
+  --line:#2c3862; --accent:#6f8cff; --accent-ink:#0b1230; --good:#58d08b; --good-bg:#12301f;
+  --bad:#ff8a7d; --bad-bg:#3a1a18; --focus:#ffc83d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1526; --grid:#19223d; --card:#171f38; --ink:#9db4ff; --text:#e8ecf8; --muted:#a2abc4;
+  --line:#2c3862; --accent:#6f8cff; --accent-ink:#0b1230; --good:#58d08b; --good-bg:#12301f;
+  --bad:#ff8a7d; --bad-bg:#3a1a18; --focus:#ffc83d; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{
+  background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+  color:var(--text); font-family:var(--font); font-size:17px; line-height:1.55;
+  padding-block:20px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px));
+  min-height:100vh;
+}
+main{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{margin:0;color:var(--ink);text-wrap:balance;line-height:1.2}
+h1{font-size:clamp(1.9rem,6vw,2.6rem);font-weight:800}
+h2{font-size:1.35rem;font-weight:800}
+p{margin:0}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:22px;min-width:0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:34px}
+.who{font-weight:700;color:var(--ink)}
+.linkbtn{background:none;border:0;color:var(--accent);font:inherit;font-size:.9rem;text-decoration:underline;cursor:pointer;padding:4px}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+label{display:block;font-weight:700;margin-bottom:6px}
+input[type=text]{
+  font:inherit;color:var(--text);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;
+}
+input[type=text]:focus,button:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-color:var(--ink)}
+.btn{
+  font:inherit;font-weight:700;background:var(--accent);color:var(--accent-ink);border:2px solid var(--accent);
+  border-radius:10px;padding:11px 22px;cursor:pointer;
+}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--accent)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.stack{display:flex;flex-direction:column;gap:14px}
+.formula-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:0;padding:0;list-style:none;font-size:.92rem}
+.formula-list li{background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:8px 10px}
+.formula-list b{color:var(--ink)}
+.progress{height:10px;background:var(--bg);border:2px solid var(--ink);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.sentence{font-size:1.2rem;line-height:2.2}
+.sentence input{display:inline-block;width:min(15rem,100%);margin:0 4px;padding:4px 10px;border-radius:8px;font-size:1.05rem;border-style:dashed;border-color:var(--ink)}
+.verb{color:var(--ink);font-weight:700;white-space:nowrap}
+.tip{font-size:.9rem;color:var(--muted)}
+.score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.score b{font-size:3.4rem;line-height:1;color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+.score span{font-size:1.2rem;color:var(--muted)}
+.meter{display:flex;gap:4px;flex-wrap:wrap}
+.meter i{width:22px;height:10px;border-radius:3px;background:var(--bad)}
+.meter i.ok{background:var(--good)}
+.review{display:flex;flex-direction:column;gap:12px}
+.item{border:2px solid var(--bad);background:var(--bad-bg);border-radius:12px;padding:14px 16px;min-width:0}
+.item .q{font-weight:500;margin-bottom:8px;overflow-wrap:anywhere}
+.item .ans{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:.95rem}
+.item .ans dt{color:var(--muted)}
+.item .ans dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.wrong{color:var(--bad);text-decoration:line-through}
+.right{color:var(--good)}
+.why{margin-top:8px;font-size:.92rem;color:var(--text)}
+.allgood{border:2px solid var(--good);background:var(--good-bg);border-radius:12px;padding:14px 16px;font-weight:700;color:var(--good)}
+.tag{display:inline-block;font-size:.76rem;font-weight:700;background:var(--card);color:var(--ink);border:1px solid var(--ink);border-radius:99px;padding:1px 9px;margin-bottom:6px}
+.fb{border:2px solid var(--line);border-radius:12px;padding:12px 16px;font-weight:500;animation:pop .25s ease-out}
+.fb.ok{border-color:var(--good);background:var(--good-bg);color:var(--good)}
+.fb.no{border-color:var(--bad);background:var(--bad-bg)}
+.fb b{display:block;font-size:1.1rem}
+.fb.no b{color:var(--bad)}
+.fb .right{font-weight:800}
+.fb .why{color:var(--text)}
+.sndbtn{background:none;border:2px solid var(--line);color:var(--ink);font:inherit;font-size:.85rem;font-weight:700;border-radius:99px;padding:3px 12px;cursor:pointer}
+.sentence input:disabled{opacity:1;color:var(--text)}
+.sentence input.ok{border-style:solid;border-color:var(--good);background:var(--good-bg)}
+.sentence input.no{border-style:solid;border-color:var(--bad);background:var(--bad-bg)}
+@keyframes pop{from{transform:scale(.97);opacity:.4}to{transform:none;opacity:1}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.shake{animation:shake .25s 2}
+@media (prefers-reduced-motion:reduce){.progress i{transition:none}.fb,.shake{animation:none}}
+</style>
+
+<main id="app"></main>
+
+<script>
+/* 15 questions: 10 from the worksheet (Bài 2) + 5 new. ok = accepted answers. */
+var BANK = [
+ {q:'Nowadays, cement {} (use) in the construction of most buildings.', ok:['is used'], tense:'Hiện tại đơn bị động', why:'Hiện tại đơn bị động: am/is/are + V3. "cement" là danh từ không đếm được nên dùng is: is used.'},
+ {q:'The artist\'s latest paintings {} (display) in the main hall at the moment.', ok:['are being displayed'], tense:'Hiện tại tiếp diễn bị động', why:'"at the moment" là dấu hiệu hiện tại tiếp diễn. Bị động: am/is/are + being + V3. "paintings" số nhiều nên dùng are: are being displayed.'},
+ {q:'Many old buildings in the city {} (regard) as cultural heritage since 2005.', ok:['have been regarded'], tense:'Hiện tại hoàn thành bị động', why:'"since 2005" là dấu hiệu hiện tại hoàn thành. Bị động: have/has + been + V3. "buildings" số nhiều nên dùng have: have been regarded.'},
+ {q:'The museum {} (found) by a brilliant architect in 1998.', ok:['was founded'], tense:'Quá khứ đơn bị động', why:'"in 1998" là mốc quá khứ. Bị động: was/were + V3. Chú ý found (thành lập) có V3 là founded.'},
+ {q:'When we arrived at the temple yesterday, the roof {} (repair) by some workers.', ok:['was being repaired'], tense:'Quá khứ tiếp diễn bị động', why:'Hành động đang diễn ra tại một thời điểm trong quá khứ ("when we arrived yesterday"). Bị động: was/were + being + V3: was being repaired.'},
+ {q:'The best young architect {} (will / recognize) at the ceremony tomorrow evening.', ok:['will be recognized','will be recognised'], tense:'Tương lai đơn bị động', why:'"tomorrow evening" và có will. Bị động: will + be + V3: will be recognized.'},
+ {q:'A new cultural centre {} (be going to / build) near the river next year.', ok:['is going to be built'], tense:'Tương lai gần bị động', why:'Cấu trúc be going to. Bị động: am/is/are going to + be + V3. "centre" số ít nên dùng is: is going to be built.'},
+ {q:'These problems {} (can / avoid) if we plan the project carefully.', ok:['can be avoided'], tense:'Modal verb bị động', why:'Modal verb bị động: modal + be + V3: can be avoided.'},
+ {q:'The old paintings {} (should / keep) in a dry room to protect them.', ok:['should be kept'], tense:'Modal verb bị động', why:'Modal verb bị động: modal + be + V3. Keep có V3 là kept: should be kept.'},
+ {q:'All the exhibits {} (must / handle) with great care.', ok:['must be handled'], tense:'Modal verb bị động', why:'Modal verb bị động: modal + be + V3: must be handled.'},
+ {q:'Rice {} (grow) in many parts of Vietnam.', ok:['is grown'], tense:'Hiện tại đơn bị động', why:'Sự thật hiển nhiên, hiện tại đơn bị động: am/is/are + V3. Rice không đếm được nên dùng is. Grow có V3 là grown: is grown.'},
+ {q:'The homework {} (not finish) yet, so the students cannot go out.', ok:['has not been finished','hasn\'t been finished'], tense:'Hiện tại hoàn thành bị động', why:'"yet" là dấu hiệu hiện tại hoàn thành. Phủ định bị động: has/have + not + been + V3. "homework" không đếm được nên dùng has: has not been finished.'},
+ {q:'Many beautiful buildings {} (design) by this architect last year.', ok:['were designed'], tense:'Quá khứ đơn bị động', why:'"last year" là mốc quá khứ. Bị động: was/were + V3. "buildings" số nhiều nên dùng were: were designed.'},
+ {q:'At 9 a.m. yesterday, the new bridge {} (build) by a team of workers.', ok:['was being built'], tense:'Quá khứ tiếp diễn bị động', why:'Hành động đang diễn ra lúc 9 giờ sáng hôm qua. Bị động: was/were + being + V3. Build có V3 là built: was being built.'},
+ {q:'The tickets {} (may / buy) online from tomorrow.', ok:['may be bought'], tense:'Modal verb bị động', why:'Modal verb bị động: modal + be + V3. Buy có V3 là bought: may be bought.'}
+];
+
+var NAME_KEY = 'passive-quiz-name';
+var app = document.getElementById('app');
+var state = {name:'', queue:[], idx:0, results:[], mode:'all'};
+
+function loadName(){ try{ return localStorage.getItem(NAME_KEY) || ''; }catch(e){ return ''; } }
+function saveName(n){ try{ localStorage.setItem(NAME_KEY, n); }catch(e){} }
+state.name = loadName();
+
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function norm(s){ return s.toLowerCase().replace(/[‘’ʼ`]/g,"'").replace(/[.!?,;]+$/,'').replace(/\s+/g,' ').trim(); }
+function shuffle(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function sentenceWith(q, text){ return esc(q.q).replace('{}', '<b class="right">'+esc(text)+'</b>'); }
+
+/* Sound: tones synthesised with Web Audio, started only after a click. */
+var MUTE_KEY = 'passive-quiz-muted';
+try{ state.muted = localStorage.getItem(MUTE_KEY) === '1'; }catch(e){ state.muted = false; }
+var actx = null;
+function tone(freq, start, dur, type, vol){
+  var o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime + start;
+  o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t0);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(vol || 0.18, t0 + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + dur + 0.05);
+}
+function play(kind){
+  if(state.muted) return;
+  try{
+    if(!actx){ var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return; actx = new AC(); }
+    if(actx.state === 'suspended') actx.resume();
+    if(kind === 'ok'){ tone(660,0,.14,'triangle'); tone(880,.1,.14,'triangle'); tone(1320,.2,.28,'triangle'); }
+    else if(kind === 'no'){ tone(220,0,.22,'sawtooth',.12); tone(165,.16,.34,'sawtooth',.12); }
+    else if(kind === 'win'){ [523,659,784,1047].forEach(function(f,i){ tone(f,i*.13,.3,'triangle',.18); }); tone(1319,.55,.5,'triangle',.18); }
+    else if(kind === 'end'){ tone(523,0,.2,'triangle'); tone(659,.16,.2,'triangle'); tone(587,.32,.4,'triangle'); }
+    else if(kind === 'tick'){ tone(500,0,.06,'square',.06); }
+  }catch(e){}
+}
+function topbar(){
+  return '<div class="bar"><span class="who">'+(state.name?'Học sinh: '+esc(state.name):'Passive Voice Quiz')+'</span>'+
+    '<span class="row" style="gap:8px"><button class="sndbtn" id="snd" type="button" aria-pressed="'+(!state.muted)+'">'+(state.muted?'Âm thanh: Tắt':'Âm thanh: Bật')+'</button>'+
+    (state.name?'<button class="linkbtn" id="rename" type="button">Đổi tên</button>':'')+'</span></div>';
+}
+function bindRename(){
+  var b = document.getElementById('rename');
+  if(b) b.onclick = function(){ renderStart(true); };
+  var s = document.getElementById('snd');
+  if(s) s.onclick = function(){
+    state.muted = !state.muted;
+    try{ localStorage.setItem(MUTE_KEY, state.muted ? '1' : '0'); }catch(e){}
+    s.textContent = state.muted ? 'Âm thanh: Tắt' : 'Âm thanh: Bật';
+    s.setAttribute('aria-pressed', String(!state.muted));
+    play('tick');
+  };
+}
+
+function renderStart(editing){
+  var has = state.name && !editing;
+  app.innerHTML =
+   '<div class="card stack">'+
+     '<span class="eyebrow">Ôn tập tiếng Anh lớp 7</span>'+
+     '<h1>Passive Voice Quiz</h1>'+
+     '<p>15 câu chia động từ ở dạng bị động. Gõ đáp án vào chỗ trống, đáp án đúng và giải thích sẽ hiện ở cuối bài.</p>'+
+     '<ul class="formula-list">'+
+       '<li><b>Hiện tại đơn:</b> am/is/are + V3</li>'+
+       '<li><b>Hiện tại tiếp diễn:</b> am/is/are + being + V3</li>'+
+       '<li><b>Hiện tại hoàn thành:</b> have/has + been + V3</li>'+
+       '<li><b>Quá khứ đơn:</b> was/were + V3</li>'+
+       '<li><b>Quá khứ tiếp diễn:</b> was/were + being + V3</li>'+
+       '<li><b>Tương lai đơn:</b> will + be + V3</li>'+
+       '<li><b>Tương lai gần:</b> am/is/are going to + be + V3</li>'+
+       '<li><b>Modal verb:</b> can/should/must/may + be + V3</li>'+
+     '</ul>'+
+     (has
+       ? '<p class="who">Xin chào, '+esc(state.name)+'!</p><div class="row"><button class="btn" id="go" type="button">Bắt đầu</button><button class="linkbtn" id="rename" type="button">Không phải mình? Đổi tên</button></div>'
+       : '<form id="nameForm" class="stack"><div><label for="nameInput">Họ và tên</label><input type="text" id="nameInput" autocomplete="name" maxlength="40" placeholder="Ví dụ: Nguyễn Minh Anh" value="'+esc(state.name)+'"></div><div class="tip" id="nameErr" hidden>Hãy nhập tên của em trước khi bắt đầu.</div><div><button class="btn" type="submit">Bắt đầu</button></div></form>')+
+   '</div>';
+  if(has){
+    document.getElementById('go').onclick = function(){ startGame(BANK, 'all'); };
+    bindRename();
+  } else {
+    var inp = document.getElementById('nameInput');
+    inp.focus();
+    document.getElementById('nameForm').onsubmit = function(e){
+      e.preventDefault();
+      var v = inp.value.trim();
+      if(!v){ document.getElementById('nameErr').hidden = false; inp.focus(); return; }
+      state.name = v; saveName(v); startGame(BANK, 'all');
+    };
+  }
+}
+
+function startGame(list, mode){
+  state.mode = mode; state.queue = shuffle(list); state.idx = 0; state.results = [];
+  renderQuestion();
+}
+
+function renderQuestion(){
+  var q = state.queue[state.idx], n = state.queue.length;
+  var parts = esc(q.q).split('{}');
+  var html = parts[0] + '<input type="text" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Đáp án câu '+(state.idx+1)+'">' + parts[1];
+  html = html.replace(/\(([^)]+)\)/, '<span class="verb">($1)</span>');
+  var last = state.idx === n-1;
+  app.innerHTML =
+   '<div class="card stack">'+topbar()+
+     '<div class="stack" style="gap:6px"><div class="bar"><span class="eyebrow">Câu '+(state.idx+1)+' / '+n+'</span><span class="eyebrow">'+(state.mode==='retry'?'Làm lại câu sai':'Chia động từ bị động')+'</span></div>'+
+     '<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+state.idx+'"><i style="width:'+(state.idx/n*100)+'%"></i></div></div>'+
+     '<p class="sentence">'+html+'</p>'+
+     '<p class="tip" id="tip">Viết cả cụm động từ, ví dụ: <i>is made</i>. Nhấn Enter để kiểm tra.</p>'+
+     '<div id="fb" aria-live="polite"></div>'+
+     '<div><button class="btn" id="next" type="button" disabled>Kiểm tra</button></div>'+
+   '</div>';
+  bindRename();
+  var inp = document.getElementById('ans'), btn = document.getElementById('next');
+  inp.focus();
+  var checked = false;
+  inp.oninput = function(){ btn.disabled = !inp.value.trim(); };
+  function check(){
+    var v = inp.value.trim(); if(!v) return;
+    var ok = q.ok.some(function(a){ return norm(a) === norm(v); });
+    state.results.push({q:q, given:v, correct:ok});
+    checked = true; inp.disabled = true; inp.className = ok ? 'ok' : 'no';
+    var streak = 0;
+    for(var i=state.results.length-1;i>=0 && state.results[i].correct;i--) streak++;
+    var fb = document.getElementById('fb');
+    if(ok){
+      fb.innerHTML = '<div class="fb ok"><b>Chính xác!'+(streak>=3?' Đúng '+streak+' câu liên tiếp.':'')+'</b>'+esc(q.tense)+'</div>';
+      play('ok');
+    } else {
+      fb.innerHTML = '<div class="fb no"><b>Chưa đúng</b>Đáp án: <span class="right">'+esc(q.ok[0])+'</span><p class="why">'+esc(q.why)+'</p></div>';
+      play('no'); inp.classList.add('shake');
+    }
+    document.getElementById('tip').hidden = true;
+    btn.disabled = false; btn.textContent = last ? 'Xem kết quả' : 'Câu tiếp theo'; btn.focus();
+  }
+  function advance(){
+    state.idx++;
+    if(state.idx >= state.queue.length) renderResult(); else renderQuestion();
+  }
+  btn.onclick = function(){ if(checked) advance(); else check(); };
+  inp.onkeydown = function(e){ if(e.key === 'Enter'){ e.preventDefault(); check(); } };
+}
+
+function renderResult(){
+  var n = state.results.length;
+  var right = state.results.filter(function(r){ return r.correct; }).length;
+  var wrong = state.results.filter(function(r){ return !r.correct; });
+  var ratio = right / n, msg;
+  if(ratio === 1) msg = 'Tuyệt vời, '+state.name+'! Em làm đúng tất cả.';
+  else if(ratio >= 0.8) msg = 'Rất tốt, '+state.name+'! Chỉ còn vài chỗ cần xem lại.';
+  else if(ratio >= 0.5) msg = 'Khá ổn, '+state.name+'. Xem lại các câu sai bên dưới rồi làm lại nhé.';
+  else msg = 'Cố lên, '+state.name+'! Đọc kỹ công thức và phần giải thích bên dưới rồi thử lại.';
+
+  var meter = state.results.map(function(r){ return '<i class="'+(r.correct?'ok':'')+'" title="'+(r.correct?'Đúng':'Sai')+'"></i>'; }).join('');
+  var review = wrong.length
+    ? wrong.map(function(r){
+        return '<div class="item"><span class="tag">'+esc(r.q.tense)+'</span>'+
+          '<div class="q">'+sentenceWith(r.q, r.q.ok[0])+'</div>'+
+          '<dl class="ans" style="margin:0"><dt>Em trả lời</dt><dd class="wrong">'+esc(r.given)+'</dd><dt>Đáp án</dt><dd class="right">'+esc(r.q.ok[0])+'</dd></dl>'+
+          '<p class="why">'+esc(r.q.why)+'</p></div>';
+      }).join('')
+    : '<div class="allgood">Không có câu sai nào cần xem lại.</div>';
+
+  app.innerHTML =
+   '<div class="card stack">'+topbar()+
+     '<span class="eyebrow">Kết quả'+(state.mode==='retry'?' (làm lại câu sai)':'')+'</span>'+
+     '<div class="score"><b>'+right+'</b><span>/ '+n+' câu đúng</span></div>'+
+     '<div class="meter" aria-label="Đúng '+right+' trên '+n+' câu">'+meter+'</div>'+
+     '<p><b>'+esc(msg)+'</b></p>'+
+     '<div class="row">'+
+       (wrong.length?'<button class="btn" id="retry" type="button">Làm lại '+wrong.length+' câu sai</button>':'')+
+       '<button class="btn ghost" id="again" type="button">Chơi lại 15 câu</button>'+
+     '</div>'+
+   '</div>'+
+   '<div class="card stack"><h2>Xem lại câu sai ('+wrong.length+')</h2><div class="review">'+review+'</div></div>';
+  bindRename();
+  var rb = document.getElementById('retry');
+  if(rb) rb.onclick = function(){ startGame(wrong.map(function(r){ return r.q; }), 'retry'); };
+  document.getElementById('again').onclick = function(){ startGame(BANK, 'all'); };
+  play(ratio >= 0.8 ? 'win' : 'end');
+  window.scrollTo(0,0);
+}
+
+renderStart(false);
+</script>
+
+</body></html>
